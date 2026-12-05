@@ -1,0 +1,399 @@
+# formalization.yaml (v0.4, https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "Lean 4 formalization of “The Trolley Retrieval Problem”"
+  description: >-
+    A Lean 4 formalization, with Mathlib, of the paper “The Trolley Retrieval Problem”: every numbered
+    definition, lemma, proposition, theorem and corollary, Remark 4, equations (1) and (2), the Dichotomy
+    Theorem, the problem it answers and the definitions from the text that the statements use, 36 items in
+    all. The documentation of each item quotes the paper verbatim.
+
+    Bob moves an invisible trolley along a semi-infinite track whose cells are labelled by a permutation c of
+    the positive integers. After each move he learns only whether the label of the trolley's cell is below the
+    current time step, and to retrieve the trolley he must identify its current position. The results fall
+    into three families. The Dichotomy Theorem: he can do so if and only if c has no identity tail, that is,
+    if c(n) ≠ n for infinitely many n, and he then wins with a single walk fixed in advance, along a chain of
+    jump records of c. The price of fixing the moves: retrieval can be exponentially slower than with adaptive
+    moves and, on suitable permutations, slower than any prescribed function of the adaptive retrieval time.
+    Computing Bob's moves: a single algorithm following a chain of jump records wins given one number about c,
+    but not from its labels alone, whereas one adapting its moves once can win from the labels alone.
+  authors: [{name: "Pedro M. Q. Cruz", orcid: "0000-0002-7350-3632"}]
+  responsible_maintainers: [{name: "Pedro M. Q. Cruz", orcid: "0000-0002-7350-3632"}]
+  license: "Apache-2.0"
+
+sources:
+  - title: "The Trolley Retrieval Problem"
+    authors: [{name: "Pedro M. Q. Cruz", orcid: "0000-0002-7350-3632"}]
+    id: "paper/the-trolley-retrieval-problem.pdf"
+    type: paper
+    relationship: formalizes
+  - title: "Trolley retrieval"
+    contributors: [{name: "G-Research", role: "problem proposer"}]
+    id: "https://www.gresearch.com/griddles/series-a-puzzle-4/"
+    type: other
+    location: "GRiddles Series A, Puzzle 4, May–June 2026"
+    relationship: other
+    note: >-
+      The puzzle that posed the problem: the paper proves its answer, then expands on the question. This study was
+      carried out independently of G-Research.
+
+classification:
+  arxiv: ["cs.FL", "math.CO", "math.LO"]
+  msc2020: ["68Q45", "93B07", "93C55", "05A05", "03D80"]
+
+status:
+  scope: >-
+    Every numbered definition, lemma, proposition, theorem and corollary of the paper, Remark 4, equations (1)
+    and (2), the Dichotomy Theorem, the problem it answers and the definitions from the text that the
+    statements use: 36 items, 22 statements, 13 definitions and the problem, and each of the 22 statements is
+    proved. The problem, being a question, has no Lean declaration of its own: the formalization quotes it in
+    its documentation and expresses it through the setup of Section 2 and the game model of Definition 2. The
+    Challenge also states and proves one technical lemma, swapLabels_involutive, which makes c_P a permutation
+    and has no counterpart in the text.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "TrolleyRetrieval.dichotomy_theorem"
+      file: "TrolleyRetrieval/RecordWalk.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.not_bobWins_of_hasIdentityTail"
+      file: "TrolleyRetrieval/Losing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.walks_along_record_chains_win"
+      file: "TrolleyRetrieval/RecordWalk.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.fixed_walks_are_slow"
+      file: "TrolleyRetrieval/Speed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.hoverThenMarch_wins_fast"
+      file: "TrolleyRetrieval/Speed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.exponential_price"
+      file: "TrolleyRetrieval/Speed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.no_bound_on_the_price"
+      file: "TrolleyRetrieval/Speed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.no_rule_chooses_a_record_chain"
+      file: "TrolleyRetrieval/ChoosingRecords.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.no_algorithm_chooses_a_record_chain_from_programs"
+      file: "TrolleyRetrieval/ChoosingRecords.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.one_number_is_enough"
+      file: "TrolleyRetrieval/ChoosingRecords.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TrolleyRetrieval.adapting_once_is_enough"
+      file: "TrolleyRetrieval/AdaptingOnce.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Agents with separate roles, directed by the author: a formalizer, which wrote the Lean, and a
+        coordinator, which assisted in directing, drafting prompts and auditing reports.
+    - method: agent
+      models: ["OpenAI GPT-6.1 Sol"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Agents from another model family: a verifier, which reviewed the statements and every round of
+        proofs; a blind translator, which translated the statements back into English without seeing the
+        paper; and a reviewer, which audited the paper's prose for unsupported mathematical claims and
+        reviewed the paper's mathematics by reading only the paper.
+    - method: agent
+      models: ["Anthropic Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A reviewer, which reviewed the paper's mathematics by reading only the paper.
+  notes: >-
+    An autoformalization directed by the author, in which the Lean follows the paper's statements and
+    written proofs. The mathematics itself was found with AI research agents, on models from several
+    providers, which the author directed through several interfaces, including tools of the author's own.
+    Appendix B of the paper, in paper/, gives the full account.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI GPT-6.1 Sol"]
+  notes: >-
+    GPT-6.1 Sol, from another model family than the formalizer's, reviewed the statements and every round
+    of proofs, and translated the statements back into English without seeing the paper. The author signed
+    off every statement against the paper before its proof, and every round of proofs.
+
+alignment:
+  namespace: TrolleyRetrieval
+  statements:
+    - source: "The problem (Section 1, boxed statement)"
+      lean: ""
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: as stated
+      note: "The problem is a question, so it has no Lean declaration of its own. The Challenge's module documentation quotes it verbatim, and the formalization reads it as the text does, through the setup of Section 2 (`report`) and the game model of Definition 2, where \"Bob has a strategy guaranteeing retrieval\" is `BobWins c`: one deterministic strategy wins on every start. Its answer is the Dichotomy Theorem, `dichotomy_theorem`: `BobWins c ↔ ¬ HasIdentityTail c`. Remark 4 shows that, with an identity tail, no randomized strategy, read as a probability measure on deterministic ones, wins with probability `1` on every start."
+    - source: "Dichotomy Theorem (Section 1)"
+      lean: "TrolleyRetrieval.dichotomy_theorem"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`dichotomy_theorem` states, for every permutation `c` of the positive integers, `BobWins c ↔ ¬ HasIdentityTail c`: one deterministic strategy wins on every start, in the sense of Definition 2, exactly when `c` has no identity tail. The text's \"Bob has a strategy guaranteeing retrieval\" is Definition 2's \"Bob wins\", with the text's deterministic strategies; Remark 4 treats randomized ones."
+    - source: "Section 2, the formal setup"
+      lean: "TrolleyRetrieval.report"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: encoded
+      note: "`report c k t` is the report of a trolley standing at the integer position `k` at time `t`: \"Yes\" exactly when `k` is a cell `n ≥ 1` with `c(n) < t`, which is the text's `ρ_t = 1[c(k_t) < t]` at every cell and every time `t ≥ 1`; at time `0`, before the first report, it gives \"No\", the formula's value. Positions are integers, `k_t = x* + D_t` with `D_t = d_1 + ⋯ + d_t` (`displacement`), so the function also has a value at the positions `k ≤ 0`, which carry no label: there it gives \"No\". No statement relies on that value: a play stops on reaching cell `0`, every consistent-start set asks that the start stay on the track, and Lemmas 7 and 12 and equation (2) read reports at cells under their hypotheses; one step of the proof of Proposition 5 uses it. Losing at the cliff and winning by a correct guess are part of Definition 2."
+    - source: "Section 2, identity tail"
+      lean: "TrolleyRetrieval.HasIdentityTail"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: as stated
+      note: "`HasIdentityTail c` states that there is a cell `N` with `c(n) = n` for every cell `n ≥ N`, the text's definition, with `N` ranging over the positive integers; letting `N` be any integer gives the same notion."
+    - source: "Theorem 1 (Losing)"
+      lean: "TrolleyRetrieval.not_bobWins_of_hasIdentityTail"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`not_bobWins_of_hasIdentityTail` states that if `c` has an identity tail, then `¬ BobWins c`: no deterministic strategy wins on every start, in the sense of Definition 2, the text's \"Bob has no strategy guaranteeing retrieval\". Remark 4 treats randomized strategies."
+    - source: "Definition 2 (The game model)"
+      lean: "TrolleyRetrieval.Strategy, TrolleyRetrieval.BobWins"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: as stated
+      note: "A strategy is a function `Strategy := List Bool → Action` from the finite report histories `(ρ_1, …, ρ_m)`, lists in chronological order with `true` for \"Yes\", to the actions: a move `d ∈ {-1, +1}`, given as a unit of `ℤ`, or a guess of a cell (`Action`). The play of a strategy against a start `z` is `play`, stage by stage (`step`), as the text runs it: a guess stops the play, winning exactly when it names the trolley's cell `z + D_m`; a move takes the displacement to `D_{m+1}`, and the play stops with a loss at the cliff, `z + D_{m+1} = 0`, and otherwise appends the report `1[c(z + D_{m+1}) < m + 1]`. `WinsOn c σ z` says that the play against `z` stops with a win at some finite stage, and `BobWins c` that one strategy wins on every start. A guess made on a history of length `m` happens at time `m`; a guess at time `0`, on the empty history, is allowed, as the text's strategies allow it."
+    - source: "Definition 3 (Consistent-start set)"
+      lean: "TrolleyRetrieval.consistentStarts"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: as stated
+      note: "`consistentStarts c D ρ t` is the text's `S_t`: the starts `z ≥ 1` such that, at every time `s` with `1 ≤ s ≤ t`, `z + D_s ≥ 1` and the start's report `1[c(z + D_s) < s]` equals `ρ_s`, written `report c (z + D s) s = ρ s`, which is that indicator at a cell. It takes any displacements `D` and reports `ρ`, indexed by time, as the text says: \"The formula defines `S_t` just as well for any displacements and reports, realized in a play or not\"; for a play they are its realized ones. `S_0` is the set of all starts. `consistentStartsOfHistory c D h` is the same set for the reports of an observed history `h = (ρ_1, …, ρ_t)`, `t` being its length: the walks of Definition 8, the strategy `H` of Theorem 13 and Lemma 17 compute `S_t` this way, as does the strategy of Theorem 20's proof."
+    - source: "Remark 4 (Determinism is without loss)"
+      lean: "TrolleyRetrieval.randomized_strategies_lose"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: stronger
+      note: "`randomized_strategies_lose` reads a randomized strategy as a probability measure `μ` on the deterministic strategies, for the product σ-algebra over the histories, so that `μ {σ | WinsOn c σ x}` is the probability of retrieving the trolley from the start `x`: the remark's own model, in which \"a randomized strategy amounts to choosing a deterministic strategy at random\". With an identity tail it states that there is a start `M` such that, for every deterministic strategy, winning on `M` and winning on `M + 1` exclude each other, and for every `μ` the two probabilities add up to at most `1`; so no `μ` wins with probability `1` on every start. It says more than the text in its first conjunct: every win event is measurable, which makes the probabilities genuine, a measure of an arbitrary set being only an outer measure in Mathlib. Kuhn's theorem, which the remark cites to pass from behavioural strategies to such measures, is not formalized: a behavioural strategy gives a measure of this kind, the product of its distributions, but that this product is the law of the behavioural play is not proved. The statement covers the losing direction; for the winning direction \"there is nothing to show\", since the walk of Theorem 10 is deterministic."
+    - source: "Proposition 5 (Clock finiteness)"
+      lean: "TrolleyRetrieval.clock_finiteness"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: stronger
+      note: "`clock_finiteness` states, for any displacements `D` and reports `ρ` and a time `t ≥ 1` with `ρ_t` \"Yes\", that `|S_t| ≤ t - 1` and that every later set `S_{t'}`, `t' ≥ t`, with the same `D` and `ρ`, is finite. The text states it for the displacements and reports of a play, a special case: the hypotheses hold in every play in which the trolley reports \"Yes\" at time `t`. `|S_t|` is the cardinality in `ℕ∞` (`Set.encard`), so the bound also says that `S_t` is finite."
+    - source: "Section 5, height"
+      lean: "TrolleyRetrieval.height"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: as stated
+      note: "`height c m` is the integer `c(m) - m`, the text's height `A(m)` of a cell `m`."
+    - source: "Section 5, running maximum"
+      lean: "TrolleyRetrieval.runningMax"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: as stated
+      note: "`runningMax c n` is the maximum of the labels `c(1), …, c(n)`, the text's running maximum `M_n`, as a natural number; for `n = 0` it is the maximum of no labels, `0`, the text's `M_0 := 0`."
+    - source: "Equation (1), jump record"
+      lean: "TrolleyRetrieval.IsJumpRecord"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: as stated
+      note: "`IsJumpRecord c m` states, for a cell `m`, that `c(m) ≥ M_{m-1} + 2`, with `M_{m-1} = runningMax c (m - 1)`: the text's jump record (1)."
+    - source: "Lemma 6 (Jump records)"
+      lean: "TrolleyRetrieval.jump_records"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`jump_records` states that every jump record `m` has positive height, `height c m > 0`, and that if `c` has no identity tail, the set of jump records is infinite."
+    - source: "Lemma 7 (Reading a jump record)"
+      lean: "TrolleyRetrieval.reading_a_jump_record"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: stronger
+      note: "`reading_a_jump_record` states, for a jump record `m`, a start `y < m`, a time `T` with `c(m) - 1 ≤ T ≤ c(m)` and any displacements `D` with `D_T = m - y`, that at time `T` the start `y` reports \"No\" and every start `x < y` reports \"Yes\", a start `z` reporting from the cell `z + D_T`. The text states it for the displacement of a play, a special case, and only `D_T` matters. Starts are positive integers, so `1 ≤ x` and `1 ≤ y` are built in."
+    - source: "Definition 8 (Record chains and the record walk)"
+      lean: "TrolleyRetrieval.recordWalk"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: encoded
+      note: "A sequence `m_1, m_2, …` of cells is a function `m : ℕ+ → ℕ+`. `chainCell`, `chainDisp`, `chainDebt` and `chainTime` give the text's `m_y`, with `m_0 = 0`, `D̂_y = m_y - y`, `δ̂_y = 2⌊(a_y + y)/2⌋` and `T_y = D̂_y + δ̂_y`, where `a_y` is the height of `m_y`; `IsRecordChain c m` says that `m` is a record chain: every `m_y` is a jump record, `m_y ≥ m_{y-1} + 2` and `δ̂_y ≥ δ̂_{y-1}`. `chainMove c m t` is the move at time `t` of the walk along `m`, written as one formula: a left step exactly when `t` comes an even number of steps, at most `δ̂_y - δ̂_{y-1}`, after some `T_{y-1}`, and a right step otherwise; for a record chain this is the text's hover and march in each interval `T_{y-1} < t ≤ T_y`. `walkAlong c m` is Bob following that walk: at a history of length `t` he guesses the cell `z + D_t` if `S_t = {z}`, and otherwise makes the next move; since a guess ends the play, he guesses at the first such time. `recordWalk c` is the walk along `recordCell c`, the text's record walk: `m_y` is the first jump record of least height among the jump records `m ≥ m_{y-1} + 2`. As Lean functions these have values for every sequence: `D̂_y` is a subtraction of natural numbers and `δ̂_y` a conversion to a natural number, both exact for a record chain, and `recordCell` gives `0`, read as the cell `1`, where no jump record `m ≥ m_{y-1} + 2` exists, which happens only with an identity tail. No statement relies on these values: the statements about a record chain assume or require one, and Lemma 9(i) and Theorem 10 assume that `c` has no identity tail. Lemma 9(ii)–(iv) and equation (2), about any record chain, do not repeat Definition 8's \"Let `c` have no identity tail\", which a record chain implies, since an identity tail leaves only finitely many jump records."
+    - source: "Lemma 9 (i)"
+      lean: "TrolleyRetrieval.recordWalk_records"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`recordWalk_records` states, for `c` without an identity tail, about the record walk's records `m_y = recordCell c y`, for every `y ≥ 1`: the record `m_y` exists, which, `recordCell` having a value at every `y`, is stated as: `m_y` is a cell `k` that is a jump record of least height among the jump records `≥ m_{y-1} + 2`, every such jump record before `k` being higher, so that `k` is the first one of least height; `m_y ≥ m_{y-1} + 2`; and `1 ≤ a_y ≤ a_{y+1}`. Last, the sequence of the records, read as cells, is a record chain."
+    - source: "Lemma 9 (ii)"
+      lean: "TrolleyRetrieval.walkAlong_phases"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`walkAlong_phases` states, for every record chain `m` and every `y ≥ 1`: `m_y ≥ 2y`, `D̂_y ≥ D̂_{y-1} + 1` and `δ̂_y ≥ δ̂_{y-1}`; `δ̂_y - δ̂_{y-1}` is even, so the hover makes `(δ̂_y - δ̂_{y-1})/2` round trips; its steps and the march's `D̂_y - D̂_{y-1}` steps lead from the time `T_{y-1}` exactly to the time `T_y`; and `T_y ≥ T_{y-1} + 1`. These are the text's (ii), with \"both phases are well defined\" read as the evenness and the two inequalities; the subtractions are of natural numbers, exact by the inequalities."
+    - source: "Lemma 9 (iii)"
+      lean: "TrolleyRetrieval.walkAlong_times"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`walkAlong_times` states, for every record chain `m` and every start `y`: `T_y = c(m_y)` if `a_y + y` is even, and `T_y = c(m_y) - 1` if it is odd, the text's (iii); `c(m_y) - 1` is a subtraction of natural numbers, exact since `c(m_y) ≥ 1`."
+    - source: "Lemma 9 (iv)"
+      lean: "TrolleyRetrieval.walkAlong_displacement"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`walkAlong_displacement` states, for every record chain `m`, that the displacement `D_t = d_1 + ⋯ + d_t` of the walk along `m` is at least `0` at every time `t`, and equals `D̂_y` at the time `T_y` for every `y ≥ 1`: the text's (iv)."
+    - source: "Section 6, observation y"
+      lean: "TrolleyRetrieval.observationReport"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: encoded
+      note: "`observationReport c m y x` is the report of the start `x` at observation `y` of the walk along `m`, the text's \"read at time `T_y`\": the report at time `T_y` of a start `x` standing on the cell `x + D`, where `D` is the walk's displacement at time `T_y`, which equals `D̂_y` when `m` is a record chain (Lemma 9(iv)). As a Lean function it also has a value for a sequence that is not a record chain, computed from the values of Definition 8's definitions there; no statement relies on it, since equation (2), the statement that uses it, assumes a record chain."
+    - source: "Equation (2), what observation y shows"
+      lean: "TrolleyRetrieval.observation_split"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`observation_split` states, for every record chain `m` and every start `y`, the position that Lemma 7 asks for at observation `y`, with `m = m_y`: `m_y` is a jump record, `y < m_y`, the walk's displacement at time `T_y` is `m_y - y`, and `c(m_y) - 1 ≤ T_y ≤ c(m_y)`; and the split (2): at observation `y`, every start `x < y` reports \"Yes\" and the start `y` reports \"No\"."
+    - source: "Theorem 10 (Walks along record chains win)"
+      lean: "TrolleyRetrieval.walks_along_record_chains_win"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`walks_along_record_chains_win` states, for `c` without an identity tail: the walk along every record chain `m` (`walkAlong c m`, Definition 8) wins on every start; so does the record walk (`recordWalk c`); and, for every record chain, the walk's moves form one sequence `d_1, d_2, …` fixed in advance: on every history of length `t` it makes the move `d_{t+1}` or guesses. The last conjunct is the text's \"His moves do not depend on the reports; only his guess does\": it is the definition of a fixed walk (Section 7), stated inline to keep the text's order, and the reports decide when the walk guesses and, through `S_t`, which cell it names."
+    - source: "Example 11 (The record walk on the involution), setting"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Not formalized: the worked example illustrates the arguments. A script written from the text's definitions played the example's record walk and reproduced every number in it."
+    - source: "Example 11, the run"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Not formalized: the worked example illustrates the arguments. A script written from the text's definitions played the example's record walk and reproduced every number in it."
+    - source: "Section 7, retrieval time"
+      lean: "TrolleyRetrieval.retrievalTime"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: encoded
+      note: "`retrievalTime c σ x` is the time at which the play of `σ` against `x` guesses, a guess made on a history of length `m` happening at time `m`. For a strategy that wins on `x`, that is the time of its correct guess, the text's `T_σ(x)`. As a Lean function it has a value in every case: `0` if the play never guesses, and the time of a wrong guess, cases that the text does not define. No statement relies on these values: every statement that uses the retrieval time assumes, or states alongside, that the strategy wins on every start."
+    - source: "Section 7, fixed walk"
+      lean: "TrolleyRetrieval.IsFixedWalk"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: as stated
+      note: "`IsFixedWalk σ` states that there is one sequence `d_1, d_2, …` such that, on every history of length `m`, `σ` either makes the move `d_{m+1}` or guesses: its moves form a single sequence chosen in advance, while whether it guesses, and which cell it names, may depend on the reports. The definition's closing claim, \"the record walk is one\", follows from Theorem 10, whose last conjunct states this property for the walk along every record chain, and from Lemma 9(i), by which the record walk is one; a development lemma states it (`recordWalk_isFixedWalk_and_wins`)."
+    - source: "Section 7, the permutation $c_P$"
+      lean: "TrolleyRetrieval.swapPerm"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: encoded
+      note: "`swapPerm P` is the text's `c_P`, for a set `P` of natural numbers: it swaps the labels of the cells `p` and `p + 1` for every cell `p ∈ P` with `p + 1 ∉ P`, and fixes all other cells (`swapLabels`). When no two consecutive integers lie in `P`, the text's hypothesis that consecutive elements differ by at least `2`, it is exactly `c_P`; an element `0 ∈ P` plays no role. Without that hypothesis the text's `c_P` is not defined, while `swapPerm P` is still a permutation, because `swapLabels` swaps `n` and `n + 1` only when the other cell of the swap is not in `P` (`swapLabels_involutive`, the technical lemma that makes it a permutation for every `P`). No statement relies on these values: every statement about `c_P` concerns a set `P` in which no two consecutive integers lie. The text also takes `P` infinite; Lemma 12 holds for a finite `P` too."
+    - source: "Lemma 12 (Neighbours on swaps)"
+      lean: "TrolleyRetrieval.neighbours_on_swaps"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: stronger
+      note: "`neighbours_on_swaps` states, for any set `P` of natural numbers in which no two consecutive integers lie, and every cell `n ≥ 1`, with `a = c_P(n)` and `b = c_P(n + 1)`: two starts on the cells `n` and `n + 1` report differently at time `t` exactly when `min a b < t ≤ max a b`; the time `t = n + 1` qualifies; and every qualifying time other than `n + 1` is `n` or `n + 2`, with `t - 1 ∈ P`. The text also takes `P` infinite, which the lemma does not use, so the text's lemma is a special case; an element `0 ∈ P` plays no role."
+    - source: "Theorem 13 (a)"
+      lean: "TrolleyRetrieval.fixed_walks_are_slow"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`fixed_walks_are_slow` states, for a set `P` of natural numbers that is infinite, whose elements are odd and at least `5`, and any two of which differ by at least `4`, which restate the text's hypotheses equivalently: for every fixed walk `W` that wins on every start of `c_P` and every even start `x ≥ 4`, `T_W(x) ≥ p_{⌈x/4⌉} + 1`, where `p_j`, the `j`-th element of `P` in increasing order, is `Nat.nth (· ∈ P) (j - 1)`, since `Nat.nth` counts from `0`, and `⌈x/4⌉` is the ceiling. Winning fixed walks on `c_P` exist, the record walk among them, since `c_P` has no identity tail, so the statement is not vacuous."
+    - source: "Theorem 13 (b)"
+      lean: "TrolleyRetrieval.hoverThenMarch_wins_fast"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`hoverThenMarch_wins_fast` states, for `P` with the hypotheses of (a): the strategy `H`, which is `hoverThenMarch (swapPerm P)`, wins on every start of `c_P`, and `T_H(x) ≤ next_P(x + 2) + 1` for every start `x ≥ 1`, where `next_P(y)` is the least element `p ≥ y` of `P`, which exists since `P` is infinite. `hoverThenMarch c` is the text's `H`: it hovers, right at even stages and left at odd ones, so that its displacement is `1` at odd times and `0` at even times, as the text says, until the trolley first reports \"Yes\", and from then on it steps right at every move (`hoverThenMarchMove`); it guesses the cell `z + D_t` at the first time `t` at which `S_t = {z}`, computing `S_t` from its own displacements along the history."
+    - source: "Corollary 14 (An exponential price)"
+      lean: "TrolleyRetrieval.exponential_price"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: stronger
+      note: "`exponential_price` states, for `P = {2^k - 1 : k ≥ 3}`: every fixed walk `W` that wins on every start of `c_P` has `T_W(x) ≥ 2^(⌈x/4⌉ + 2)` for every even start `x ≥ 4`, and `2^(⌈x/4⌉ + 2) ≥ 4 · 2^(x/4)`, the last power being real; and the strategy `H` of Theorem 13 wins on every start and has `T_H(x) ≤ 2x + 6` for every start `x ≥ 1`. It says more than the text in one conjunct: that `H` wins, which the text takes from Theorem 13(b), stated here so that `T_H` is a genuine retrieval time."
+    - source: "Corollary 15 (No bound on the price)"
+      lean: "TrolleyRetrieval.no_bound_on_the_price"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: stronger
+      note: "`no_bound_on_the_price` states, for every `g : ℕ+ → ℕ+`: there is a set `P` with the hypotheses of Theorem 13 such that `H` wins on every start of `c_P` and, for every fixed walk `W` that wins on every start of `c_P`, infinitely many starts `x` have `T_W(x) > g(T_H(x))`. Here `g` is applied to `T_H(x)` read as a positive integer, which is exact since `T_H(x) ≥ 1`, a winning strategy never guessing at time `0`. It says more than the text in one conjunct: that `H` wins on the chosen `c_P`, which the text takes from Theorem 13(b), stated here so that `T_H` is a genuine retrieval time."
+    - source: "Definition 16 (Computing from the labels)"
+      lean: "TrolleyRetrieval.answer"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: formalized
+      fidelity: encoded
+      note: "A rule `R` from `U` to `V` is a function `U → List ℕ+ → Option V`, `none` being the request `more`: the text's definition. `labels c N` is the list `c(1), …, c(N)`, and `answer R c u` is the text's `R_c(u)`: the value of `R u` on the labels of the first `N` cells for the least `N` at which it is not `none`, or `none` if there is no such `N`, a case the text leaves undefined; so `R` answers `u` exactly when `answer R c u ≠ none`. The statements write that `R` decides from the labels of `c`, with the answers `f`, as `∀ u, answer R c u = some (f u)`: on report histories `R` then computes the strategy `f`, on starts it chooses the sequence `f`, and on times `t ≥ 1` it chooses the moves `f`. An algorithm is a rule with `Computable₂ R`, Mathlib's computable functions, through its encodings of lists, options, pairs, integers and positive integers: they stand for the text's \"a computer program can output its value for any given input\". Mathlib encodes neither the units of `ℤ` nor the actions, so a move is output as the integer `±1` and an action through `Action.code`."
+    - source: "Lemma 17 (The guess can be computed)"
+      lean: "TrolleyRetrieval.the_guess_can_be_computed"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: encoded
+      note: "`the_guess_can_be_computed` states that one algorithm `R`, a rule with `Computable₂ R`, decides from the labels of every permutation `c`, on every input `u`: the input lists the pairs `(D_s, ρ_s)` for `s = 1, …, t`, the time `t` being its length, and `S` is Definition 3's `S_t` for these displacements and reports. Its answer `v` is `none` exactly when `S_t` is infinite, and otherwise a list of the elements of `S_t` in increasing order; so `S_t = {z}` exactly when the answer is `[z]`, the text's \"In particular, it decides whether `S_t` is a singleton, and if it is, finds its element\". Encodings: the algorithm is computable in Mathlib's sense (Definition 16); the input is one list of pairs; and \"finds `S_t`\" is an answer listing its elements in increasing order, the canonical list of a finite set."
+    - source: "Theorem 18 (a)"
+      lean: "TrolleyRetrieval.no_rule_chooses_a_record_chain"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: as stated
+      note: "`no_rule_chooses_a_record_chain` states two impossibilities about the class `ℐ`, `heightOneOrFiveInvolutions`: the involutions `c`, with `c(c(n)) = n` for every `n`, without an identity tail, whose jump records all have height `1` or `5`. No rule, computable or not, has, for every `c ∈ ℐ`, answers on all starts `y` that form a record chain of `c`; and no rule has, for every `c ∈ ℐ`, answers on all times `t ≥ 1` that are the moves of the walk along some record chain of `c`. The rules are Definition 16's, and they may choose a different chain for each `c`. Neither part is vacuous: the proof's involution `W` lies in `ℐ`, and every member of `ℐ` has record chains, by Lemma 9(i)."
+    - source: "Theorem 18 (b)"
+      lean: "TrolleyRetrieval.no_algorithm_chooses_a_record_chain_from_programs"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: encoded
+      note: "`no_algorithm_chooses_a_record_chain_from_programs` states the same two impossibilities for algorithms given a program. Programs are Mathlib's codes of partial recursive functions (`Nat.Partrec.Code`), and a program `p` computes `c` if it halts on every cell `n` with the output `c(n)`, as the paragraph after Definition 16 says, cells and labels read as natural numbers and nothing asked at the input `0`. An algorithm given a program is a partial function `E` of the program and the input with `Partrec₂ E`, which may use the program's code and has to answer only on the programs of members of `ℐ`, as the text says: \"has to answer only when the program computes a permutation of the class considered\". No such `E` gives, on every program `p` of every `c ∈ ℐ`, a record chain of `c`; and none gives the moves of a walk along one, a move being output as the integer `±1`. Programs of members of `ℐ` exist, since the proof's `W` is computable, so the statement is not vacuous."
+    - source: "Proposition 19 (One number is enough)"
+      lean: "TrolleyRetrieval.one_number_is_enough"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: encoded
+      note: "`one_number_is_enough` states, with `IsRightNumber` for \"right\", where \"unbounded\" is unbounded above, the same here since jump records have positive height: every permutation without an identity tail has a right number; and one algorithm `R`, a rule with `Computable₂ R`, given `k` and a start `y`, decides from the labels of every `c` without an identity tail for which `k` is right, its answers `m_y` forming a record chain `m` of `c`, and the walk along `m` (`walkAlong c m`, Definition 8) is a fixed walk that wins on every start. \"The walk along this chain, with the guess of Lemma 17\" is read as `walkAlong c m`, whose guess, at the first time `S_t` is a singleton, is the one that Lemma 17's algorithm computes; the statement does not assert this, which follows from the definition of the walk and Lemma 17, and which the development proves (`walkAlong_eq_of_isGuessAlgorithm`)."
+    - source: "Theorem 20 (Adapting once is enough)"
+      lean: "TrolleyRetrieval.adapting_once_is_enough"
+      module: "TrolleyRetrieval/Challenge.lean"
+      status: proved
+      fidelity: encoded
+      note: "`adapting_once_is_enough` states that one algorithm `R`, a rule from report histories to actions, computable through `Action.code`, decides from the labels of every permutation `c` without an identity tail and computes a strategy `σ` that wins on every start: `answer R c h = some (σ h)` for every history `h`. The second sentence is stated in both halves. On the histories without a \"Yes\", the moves form one sequence `d`; this half holds for every strategy, since such a history is a run of \"No\"s, one for each length, and so does the text's \"Until the first \"Yes\" its moves are fixed in advance\". On a history with a \"Yes\", the move at time `t` depends only on `t` and on the time of the first \"Yes\", `h.idxOf true + 1`. The guess may use every report."
+
+fidelity:
+  divergences: |-
+    Each formalized item carries one of three tags: as stated, the Lean says what the text says, in the formalization's conventions; encoded, it says the same as the text in every case that the text considers, through an encoding that its documentation explains; stronger, it says more than the text.
+    Encoded:
+    - Section 2, the formal setup: `report` gives "No" at the positions `k ≤ 0`, which carry no label, a value on which no statement relies.
+    - Definition 8 (Record chains and the record walk): Definition 8's notions have values for every sequence, `recordCell` giving `0` where no jump record `m ≥ m_{y-1} + 2` exists, which happens only with an identity tail; no statement relies on these values, and Lemma 9(ii)–(iv) and equation (2), about any record chain, do not repeat the hypothesis that `c` has no identity tail, which a record chain implies.
+    - Section 6, observation y: Observation `y` has a value for a sequence that is not a record chain, on which no statement relies.
+    - Section 7, retrieval time: The retrieval time has a value where the text defines none: `0` if the play never guesses, and the time of a wrong guess; no statement relies on these values.
+    - Section 7, the permutation $c_P$: `swapPerm P` is a permutation for every set `P`, where the text defines `c_P` only when no two consecutive integers lie in `P`; no statement relies on the other values.
+    - Definition 16 (Computing from the labels): An algorithm is a rule that is computable in Mathlib's sense (`Computable₂`), through Mathlib's encodings, with a move output as the integer `±1` and an action through `Action.code`; where a rule never answers, its answer is `none`, the request `more`, so that the rule answers `u` exactly when its answer is not `none`.
+    - Lemma 17 (The guess can be computed): Lemma 17's algorithm is computable in Mathlib's sense; its input is one list of the pairs `(D_s, ρ_s)`, and its answer lists the elements of `S_t` in increasing order, or is `none` when `S_t` is infinite.
+    - Theorem 18 (b): Programs are Mathlib's codes of partial recursive functions, and an algorithm given a program is a partial recursive function of the program and the input, which has to answer only on the programs of members of `ℐ`, as the text says; a move is output as the integer `±1`.
+    - Proposition 19 (One number is enough): Proposition 19's algorithm is computable in Mathlib's sense, and its walk along the chosen chain is the walk of Definition 8, whose guess Lemma 17's algorithm computes, a fact that the development proves outside the statement.
+    - Theorem 20 (Adapting once is enough): Theorem 20's algorithm is a rule computable in Mathlib's sense through `Action.code`, an action being output as an integer `±1` or a cell.
+    Stronger:
+    - Remark 4 (Determinism is without loss): Remark 4 also asserts that every win event is measurable; and it reads a randomized strategy as a probability measure on deterministic strategies, as the remark does, with Kuhn's theorem, which the remark cites, not formalized.
+    - Proposition 5 (Clock finiteness): Proposition 5 holds for any sequences of displacements and reports, not only for those of a play.
+    - Lemma 7 (Reading a jump record): Lemma 7 holds for any sequence of displacements, not only for that of a play.
+    - Lemma 12 (Neighbours on swaps): Lemma 12 does not need `P` to be infinite, and it allows `0 ∈ P`, which plays no role.
+    - Corollary 14 (An exponential price): Corollary 14 also states that `H` wins on every start, which the text takes from Theorem 13(b).
+    - Corollary 15 (No bound on the price): Corollary 15 also states that `H` wins on every start of the chosen `c_P`, which the text takes from Theorem 13(b).

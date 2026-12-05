@@ -1,0 +1,34 @@
+{
+  "challenge_module": "TrolleyRetrieval.Challenge",
+  "solution_module": "TrolleyRetrieval.Solution",
+  "theorem_names": [
+    "TrolleyRetrieval.dichotomy_theorem",
+    "TrolleyRetrieval.not_bobWins_of_hasIdentityTail",
+    "TrolleyRetrieval.randomized_strategies_lose",
+    "TrolleyRetrieval.clock_finiteness",
+    "TrolleyRetrieval.jump_records",
+    "TrolleyRetrieval.reading_a_jump_record",
+    "TrolleyRetrieval.recordWalk_records",
+    "TrolleyRetrieval.walkAlong_phases",
+    "TrolleyRetrieval.walkAlong_times",
+    "TrolleyRetrieval.walkAlong_displacement",
+    "TrolleyRetrieval.observation_split",
+    "TrolleyRetrieval.walks_along_record_chains_win",
+    "TrolleyRetrieval.swapLabels_involutive",
+    "TrolleyRetrieval.neighbours_on_swaps",
+    "TrolleyRetrieval.fixed_walks_are_slow",
+    "TrolleyRetrieval.hoverThenMarch_wins_fast",
+    "TrolleyRetrieval.exponential_price",
+    "TrolleyRetrieval.no_bound_on_the_price",
+    "TrolleyRetrieval.the_guess_can_be_computed",
+    "TrolleyRetrieval.no_rule_chooses_a_record_chain",
+    "TrolleyRetrieval.no_algorithm_chooses_a_record_chain_from_programs",
+    "TrolleyRetrieval.one_number_is_enough",
+    "TrolleyRetrieval.adapting_once_is_enough"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
